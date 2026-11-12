@@ -1,0 +1,20 @@
+# Dependências e Sessão do WhatsApp
+node_modules/
+.wwebjs_auth/
+.wwebjs_cache/
+.env
+
+# Dados temporários do Mosquitto
+mosquitto/data/
+mosquitto/log/
+
+# Arquivos internos, bancos de dados e tokens do Home Assistant
+ha_config/.storage/
+ha_config/.cloud/
+ha_config/deps/
+ha_config/tts/
+ha_config/blueprints/
+ha_config/*.db*
+ha_config/*.log*
+ha_config/.HA_VERSION
+ha_config/.ha_run.lock

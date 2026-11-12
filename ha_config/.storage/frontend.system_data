@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "frontend.system_data",
+  "data": {
+    "core": {
+      "onboarded_version": "2026.11.1",
+      "onboarded_date": "2026-11-11T22:40:59.781Z"
+    },
+    "home": {
+      "shortcuts": [
+        {
+          "type": "summary",
+          "key": "light"
+        },
+        {
+          "type": "summary",
+          "key": "climate"
+        },
+        {
+          "type": "summary",
+          "key": "security"
+        },
+        {
+          "type": "summary",
+          "key": "media_players"
+        },
+        {
+          "type": "summary",
+          "key": "maintenance"
+        },
+        {
+          "type": "summary",
+          "key": "weather"
+        },
+        {
+          "type": "summary",
+          "key": "energy"
+        }
+      ]
+    }
+  }
+}

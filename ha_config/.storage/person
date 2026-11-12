@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "minor_version": 1,
+  "key": "person",
+  "data": {
+    "items": [
+      {
+        "id": "pedro_cavalvcanti",
+        "name": "Pedro Cavalvcanti",
+        "user_id": "c75df2b8d24143c190b9e5005d3f897b",
+        "device_trackers": []
+      }
+    ]
+  }
+}

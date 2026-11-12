@@ -1,0 +1,11 @@
+- id: 'alerta_temperatura_alta'
+  alias: "Alerta Fixo: Temperatura Alta"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.temperatura_virtual
+      above: 29.9
+  action:
+    - service: mqtt.publish
+      data:
+        topic: "bot/saida"
+        payload: "🚨 ALERTA AUTOMÁTICO: A temperatura ultrapassou os 30°C na casa!"

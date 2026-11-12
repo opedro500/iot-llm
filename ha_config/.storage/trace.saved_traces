@@ -1,0 +1,784 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "trace.saved_traces",
+  "data": {
+    "automation.alerta_temperatura_alta": [
+      {
+        "extended_dict": {
+          "last_step": "action/0",
+          "run_id": "82f02a59f0257c3d21d1dbf45d4c2fe9",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:38:23.408774+00:00",
+            "finish": "2026-11-12T02:38:23.410355+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-11-12T02:38:23.408828+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.alerta_fixo_temperatura_alta",
+                    "state": "on",
+                    "attributes": {
+                      "id": "alerta_temperatura_alta",
+                      "last_triggered": "2026-11-12T02:32:42.808477+00:00",
+                      "mode": "single",
+                      "current": 0,
+                      "friendly_name": "Alerta Fixo: Temperatura Alta"
+                    },
+                    "last_changed": "2026-11-12T02:27:02.947412+00:00",
+                    "last_reported": "2026-11-12T02:32:42.809511+00:00",
+                    "last_updated": "2026-11-12T02:32:42.809511+00:00",
+                    "context": {
+                      "id": "01M76SKB1RX14SQ4XXGH96GPHZ",
+                      "parent_id": "01M76SKB1R35XBP262W7Y0NHPT",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "numeric_state",
+                    "entity_id": "sensor.temperatura_virtual",
+                    "below": null,
+                    "above": 29.9,
+                    "from_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "29.3",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:38:18.407927+00:00",
+                      "last_reported": "2026-11-12T02:38:18.407927+00:00",
+                      "last_updated": "2026-11-12T02:38:18.407927+00:00",
+                      "context": {
+                        "id": "01M76SXJS70MDW9N3CCXWNW2TP",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "to_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "32.2",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:38:23.408670+00:00",
+                      "last_reported": "2026-11-12T02:38:23.408670+00:00",
+                      "last_updated": "2026-11-12T02:38:23.408670+00:00",
+                      "context": {
+                        "id": "01M76SXQNG8HC9F1PJZJS79RJ1",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "for": null,
+                    "description": "numeric state of sensor.temperatura_virtual"
+                  }
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-11-12T02:38:23.408925+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01M76SXQNGMSPENXSPJVV4KMWG",
+                    "parent_id": "01M76SXQNG8HC9F1PJZJS79RJ1",
+                    "user_id": null
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "mqtt",
+                    "service": "publish",
+                    "service_data": {
+                      "topic": "bot/saida",
+                      "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          },
+          "config": {
+            "id": "alerta_temperatura_alta",
+            "alias": "Alerta Fixo: Temperatura Alta",
+            "trigger": [
+              {
+                "platform": "numeric_state",
+                "entity_id": "sensor.temperatura_virtual",
+                "above": 29.9
+              }
+            ],
+            "action": [
+              {
+                "data": {
+                  "topic": "bot/saida",
+                  "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                },
+                "action": "mqtt.publish"
+              }
+            ]
+          },
+          "blueprint_inputs": null,
+          "context": {
+            "id": "01M76SXQNGMSPENXSPJVV4KMWG",
+            "parent_id": "01M76SXQNG8HC9F1PJZJS79RJ1",
+            "user_id": null
+          }
+        },
+        "short_dict": {
+          "last_step": "action/0",
+          "run_id": "82f02a59f0257c3d21d1dbf45d4c2fe9",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:38:23.408774+00:00",
+            "finish": "2026-11-12T02:38:23.410355+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual"
+        }
+      },
+      {
+        "extended_dict": {
+          "last_step": "action/0",
+          "run_id": "aabc6fd209872988d35aafd577e256e6",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:38:43.411347+00:00",
+            "finish": "2026-11-12T02:38:43.414163+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-11-12T02:38:43.411392+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.alerta_fixo_temperatura_alta",
+                    "state": "on",
+                    "attributes": {
+                      "id": "alerta_temperatura_alta",
+                      "last_triggered": "2026-11-12T02:38:23.408875+00:00",
+                      "mode": "single",
+                      "current": 0,
+                      "friendly_name": "Alerta Fixo: Temperatura Alta"
+                    },
+                    "last_changed": "2026-11-12T02:27:02.947412+00:00",
+                    "last_reported": "2026-11-12T02:38:23.410134+00:00",
+                    "last_updated": "2026-11-12T02:38:23.410134+00:00",
+                    "context": {
+                      "id": "01M76SXQNGMSPENXSPJVV4KMWG",
+                      "parent_id": "01M76SXQNG8HC9F1PJZJS79RJ1",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "numeric_state",
+                    "entity_id": "sensor.temperatura_virtual",
+                    "below": null,
+                    "above": 29.9,
+                    "from_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "29.0",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:38:38.410419+00:00",
+                      "last_reported": "2026-11-12T02:38:38.410419+00:00",
+                      "last_updated": "2026-11-12T02:38:38.410419+00:00",
+                      "context": {
+                        "id": "01M76SY6AA6WNA09Q2MQHFY58N",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "to_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "35.3",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:38:43.411258+00:00",
+                      "last_reported": "2026-11-12T02:38:43.411258+00:00",
+                      "last_updated": "2026-11-12T02:38:43.411258+00:00",
+                      "context": {
+                        "id": "01M76SYB6KCRW016FEKQJPQ6WS",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "for": null,
+                    "description": "numeric state of sensor.temperatura_virtual"
+                  }
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-11-12T02:38:43.411499+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01M76SYB6KS0BVHHV1NKAE3DSD",
+                    "parent_id": "01M76SYB6KCRW016FEKQJPQ6WS",
+                    "user_id": null
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "mqtt",
+                    "service": "publish",
+                    "service_data": {
+                      "topic": "bot/saida",
+                      "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          },
+          "config": {
+            "id": "alerta_temperatura_alta",
+            "alias": "Alerta Fixo: Temperatura Alta",
+            "trigger": [
+              {
+                "platform": "numeric_state",
+                "entity_id": "sensor.temperatura_virtual",
+                "above": 29.9
+              }
+            ],
+            "action": [
+              {
+                "data": {
+                  "topic": "bot/saida",
+                  "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                },
+                "action": "mqtt.publish"
+              }
+            ]
+          },
+          "blueprint_inputs": null,
+          "context": {
+            "id": "01M76SYB6KS0BVHHV1NKAE3DSD",
+            "parent_id": "01M76SYB6KCRW016FEKQJPQ6WS",
+            "user_id": null
+          }
+        },
+        "short_dict": {
+          "last_step": "action/0",
+          "run_id": "aabc6fd209872988d35aafd577e256e6",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:38:43.411347+00:00",
+            "finish": "2026-11-12T02:38:43.414163+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual"
+        }
+      },
+      {
+        "extended_dict": {
+          "last_step": "action/0",
+          "run_id": "69d3dd854ec950dd6f75b00ac6caa812",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:39:13.414766+00:00",
+            "finish": "2026-11-12T02:39:13.416302+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-11-12T02:39:13.414816+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.alerta_fixo_temperatura_alta",
+                    "state": "on",
+                    "attributes": {
+                      "id": "alerta_temperatura_alta",
+                      "last_triggered": "2026-11-12T02:38:43.411434+00:00",
+                      "mode": "single",
+                      "current": 0,
+                      "friendly_name": "Alerta Fixo: Temperatura Alta"
+                    },
+                    "last_changed": "2026-11-12T02:27:02.947412+00:00",
+                    "last_reported": "2026-11-12T02:38:43.413440+00:00",
+                    "last_updated": "2026-11-12T02:38:43.413440+00:00",
+                    "context": {
+                      "id": "01M76SYB6KS0BVHHV1NKAE3DSD",
+                      "parent_id": "01M76SYB6KCRW016FEKQJPQ6WS",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "numeric_state",
+                    "entity_id": "sensor.temperatura_virtual",
+                    "below": null,
+                    "above": 29.9,
+                    "from_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "29.6",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:39:08.413833+00:00",
+                      "last_reported": "2026-11-12T02:39:08.413833+00:00",
+                      "last_updated": "2026-11-12T02:39:08.413833+00:00",
+                      "context": {
+                        "id": "01M76SZ3KX8FGP5Q6JRA0P01WA",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "to_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "33.4",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:39:13.414676+00:00",
+                      "last_reported": "2026-11-12T02:39:13.414676+00:00",
+                      "last_updated": "2026-11-12T02:39:13.414676+00:00",
+                      "context": {
+                        "id": "01M76SZ8G6DWKVT9RFD65XHNEN",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "for": null,
+                    "description": "numeric state of sensor.temperatura_virtual"
+                  }
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-11-12T02:39:13.414903+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01M76SZ8G69A429X5DHT2ZA72T",
+                    "parent_id": "01M76SZ8G6DWKVT9RFD65XHNEN",
+                    "user_id": null
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "mqtt",
+                    "service": "publish",
+                    "service_data": {
+                      "topic": "bot/saida",
+                      "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          },
+          "config": {
+            "id": "alerta_temperatura_alta",
+            "alias": "Alerta Fixo: Temperatura Alta",
+            "trigger": [
+              {
+                "platform": "numeric_state",
+                "entity_id": "sensor.temperatura_virtual",
+                "above": 29.9
+              }
+            ],
+            "action": [
+              {
+                "data": {
+                  "topic": "bot/saida",
+                  "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                },
+                "action": "mqtt.publish"
+              }
+            ]
+          },
+          "blueprint_inputs": null,
+          "context": {
+            "id": "01M76SZ8G69A429X5DHT2ZA72T",
+            "parent_id": "01M76SZ8G6DWKVT9RFD65XHNEN",
+            "user_id": null
+          }
+        },
+        "short_dict": {
+          "last_step": "action/0",
+          "run_id": "69d3dd854ec950dd6f75b00ac6caa812",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:39:13.414766+00:00",
+            "finish": "2026-11-12T02:39:13.416302+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual"
+        }
+      },
+      {
+        "extended_dict": {
+          "last_step": "action/0",
+          "run_id": "3e522271235760152600894ef75eb5fd",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:39:33.418047+00:00",
+            "finish": "2026-11-12T02:39:33.419606+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-11-12T02:39:33.418093+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.alerta_fixo_temperatura_alta",
+                    "state": "on",
+                    "attributes": {
+                      "id": "alerta_temperatura_alta",
+                      "last_triggered": "2026-11-12T02:39:13.414859+00:00",
+                      "mode": "single",
+                      "current": 0,
+                      "friendly_name": "Alerta Fixo: Temperatura Alta"
+                    },
+                    "last_changed": "2026-11-12T02:27:02.947412+00:00",
+                    "last_reported": "2026-11-12T02:39:13.416110+00:00",
+                    "last_updated": "2026-11-12T02:39:13.416110+00:00",
+                    "context": {
+                      "id": "01M76SZ8G69A429X5DHT2ZA72T",
+                      "parent_id": "01M76SZ8G6DWKVT9RFD65XHNEN",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "numeric_state",
+                    "entity_id": "sensor.temperatura_virtual",
+                    "below": null,
+                    "above": 29.9,
+                    "from_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "29.5",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:39:28.417095+00:00",
+                      "last_reported": "2026-11-12T02:39:28.417095+00:00",
+                      "last_updated": "2026-11-12T02:39:28.417095+00:00",
+                      "context": {
+                        "id": "01M76SZQ51VDAAAMY3J84KKC5D",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "to_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "36.0",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:39:33.417960+00:00",
+                      "last_reported": "2026-11-12T02:39:33.417960+00:00",
+                      "last_updated": "2026-11-12T02:39:33.417960+00:00",
+                      "context": {
+                        "id": "01M76SZW191QAHTFPFKKAMT6XD",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "for": null,
+                    "description": "numeric state of sensor.temperatura_virtual"
+                  }
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-11-12T02:39:33.418179+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01M76SZW1AWR05X4KA13KX574W",
+                    "parent_id": "01M76SZW191QAHTFPFKKAMT6XD",
+                    "user_id": null
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "mqtt",
+                    "service": "publish",
+                    "service_data": {
+                      "topic": "bot/saida",
+                      "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          },
+          "config": {
+            "id": "alerta_temperatura_alta",
+            "alias": "Alerta Fixo: Temperatura Alta",
+            "trigger": [
+              {
+                "platform": "numeric_state",
+                "entity_id": "sensor.temperatura_virtual",
+                "above": 29.9
+              }
+            ],
+            "action": [
+              {
+                "data": {
+                  "topic": "bot/saida",
+                  "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                },
+                "action": "mqtt.publish"
+              }
+            ]
+          },
+          "blueprint_inputs": null,
+          "context": {
+            "id": "01M76SZW1AWR05X4KA13KX574W",
+            "parent_id": "01M76SZW191QAHTFPFKKAMT6XD",
+            "user_id": null
+          }
+        },
+        "short_dict": {
+          "last_step": "action/0",
+          "run_id": "3e522271235760152600894ef75eb5fd",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:39:33.418047+00:00",
+            "finish": "2026-11-12T02:39:33.419606+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual"
+        }
+      },
+      {
+        "extended_dict": {
+          "last_step": "action/0",
+          "run_id": "0ac294550923648a2884878a9582cdab",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:40:13.422209+00:00",
+            "finish": "2026-11-12T02:40:13.423709+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-11-12T02:40:13.422263+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.alerta_fixo_temperatura_alta",
+                    "state": "on",
+                    "attributes": {
+                      "id": "alerta_temperatura_alta",
+                      "last_triggered": "2026-11-12T02:39:33.418136+00:00",
+                      "mode": "single",
+                      "current": 0,
+                      "friendly_name": "Alerta Fixo: Temperatura Alta"
+                    },
+                    "last_changed": "2026-11-12T02:27:02.947412+00:00",
+                    "last_reported": "2026-11-12T02:39:33.419365+00:00",
+                    "last_updated": "2026-11-12T02:39:33.419365+00:00",
+                    "context": {
+                      "id": "01M76SZW1AWR05X4KA13KX574W",
+                      "parent_id": "01M76SZW191QAHTFPFKKAMT6XD",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "numeric_state",
+                    "entity_id": "sensor.temperatura_virtual",
+                    "below": null,
+                    "above": 29.9,
+                    "from_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "29.8",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:40:08.421069+00:00",
+                      "last_reported": "2026-11-12T02:40:08.421069+00:00",
+                      "last_updated": "2026-11-12T02:40:08.421069+00:00",
+                      "context": {
+                        "id": "01M76T0Y757SSVVSX8VD40HRVJ",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "to_state": {
+                      "entity_id": "sensor.temperatura_virtual",
+                      "state": "32.1",
+                      "attributes": {
+                        "state_class": "measurement",
+                        "unit_of_measurement": "\u00b0C",
+                        "device_class": "temperature",
+                        "friendly_name": "Temperatura Virtual"
+                      },
+                      "last_changed": "2026-11-12T02:40:13.422107+00:00",
+                      "last_reported": "2026-11-12T02:40:13.422107+00:00",
+                      "last_updated": "2026-11-12T02:40:13.422107+00:00",
+                      "context": {
+                        "id": "01M76T133EKWFHT6D7E3T1GW28",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "for": null,
+                    "description": "numeric state of sensor.temperatura_virtual"
+                  }
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-11-12T02:40:13.422354+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01M76T133E5X4TC106JZ40W7RK",
+                    "parent_id": "01M76T133EKWFHT6D7E3T1GW28",
+                    "user_id": null
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "mqtt",
+                    "service": "publish",
+                    "service_data": {
+                      "topic": "bot/saida",
+                      "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          },
+          "config": {
+            "id": "alerta_temperatura_alta",
+            "alias": "Alerta Fixo: Temperatura Alta",
+            "trigger": [
+              {
+                "platform": "numeric_state",
+                "entity_id": "sensor.temperatura_virtual",
+                "above": 29.9
+              }
+            ],
+            "action": [
+              {
+                "data": {
+                  "topic": "bot/saida",
+                  "payload": "\ud83d\udea8 ALERTA AUTOM\u00c1TICO: A temperatura ultrapassou os 30\u00b0C na casa!"
+                },
+                "action": "mqtt.publish"
+              }
+            ]
+          },
+          "blueprint_inputs": null,
+          "context": {
+            "id": "01M76T133E5X4TC106JZ40W7RK",
+            "parent_id": "01M76T133EKWFHT6D7E3T1GW28",
+            "user_id": null
+          }
+        },
+        "short_dict": {
+          "last_step": "action/0",
+          "run_id": "0ac294550923648a2884878a9582cdab",
+          "state": "stopped",
+          "script_execution": "finished",
+          "timestamp": {
+            "start": "2026-11-12T02:40:13.422209+00:00",
+            "finish": "2026-11-12T02:40:13.423709+00:00"
+          },
+          "domain": "automation",
+          "item_id": "alerta_temperatura_alta",
+          "trigger": "numeric state of sensor.temperatura_virtual"
+        }
+      }
+    ]
+  }
+}

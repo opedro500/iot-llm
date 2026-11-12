@@ -23,3 +23,28 @@ mqtt:
       unit_of_measurement: "%"
       device_class: "humidity"
       state_class: "measurement"
+
+  switch:
+    - name: "Ventilador"
+      state_topic: "casa/dispositivo/ventilador/estado"
+      command_topic: "casa/dispositivo/ventilador/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      optimistic: true
+      retain: true
+
+    - name: "Lâmpada"
+      state_topic: "casa/dispositivo/lampada/estado"
+      command_topic: "casa/dispositivo/lampada/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      optimistic: true
+      retain: true
+
+    - name: "Bomba d'água"
+      state_topic: "casa/dispositivo/bomba/estado"
+      command_topic: "casa/dispositivo/bomba/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      optimistic: true
+      retain: true

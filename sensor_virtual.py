@@ -36,7 +36,7 @@ print("Iniciando simulação do sensor. Pressione Ctrl+C para parar.")
 # MODO DE FUNCIONAMENTO
 # "normal" -> 22°C a 28°C
 # "anomalia" -> 31°C a 36°C (Dispara o alerta do HA)
-modo = "anomalia" 
+modo = "normal" 
 
 try:
     while True:

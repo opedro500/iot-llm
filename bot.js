@@ -1,89 +1,95 @@
 require('dotenv').config();
-
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 const mqtt = require('mqtt');
 
-// 1. Configuração do MQTT
 const mqttClient = mqtt.connect(process.env.MQTT_BROKER);
+const MEU_NUMERO = process.env.MEU_NUMERO;
 
-// 2. Camada de Segurança: Allowlist
-const MEU_NUMERO = process.env.MEU_NUMERO; 
-const MEU_LID = process.env.MEU_LID;
+// Começa vazio e aprende automaticamente na 1ª mensagem que você enviar
+let meuChatId = null;
+let botPronto = false;
 
-// 3. Configuração do WhatsApp
 const waClient = new Client({
-    authStrategy: new LocalAuth(), // Salva a sessão na pasta .wwebjs_auth para não pedir QR Code toda hora
+    authStrategy: new LocalAuth({
+        dataPath: 'C:/temp/wwebjs_auth'
+    }),
     puppeteer: {
-        args: ['--no-sandbox', '--disable-setuid-sandbox']
+        headless: true,
+        args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
     }
 });
 
 waClient.on('qr', (qr) => {
     qrcode.generate(qr, { small: true });
-    console.log('Escaneie o QR Code acima com o seu WhatsApp (preferencialmente um chip secundário).');
+    console.log('Escaneie o QR Code acima com o seu WhatsApp.');
 });
-
-let horaInicio = Math.floor(Date.now() / 1000);
 
 waClient.on('ready', () => {
-    horaInicio = Math.floor(Date.now() / 1000); // Atualiza o timestamp exato em que ficou pronto
-    console.log('Bot do WhatsApp conectado e pronto!');
-    
-    mqttClient.subscribe('bot/saida', (err) => {
-        if (!err) {
-            console.log('Escutando mensagens do Home Assistant/Agente no tópico: bot/saida');
-        }
-    });
+    mqttClient.subscribe('bot/saida');
+
+    setTimeout(() => {
+        botPronto = true;
+        console.log('Bot conectado! Aguardando a 1ª mensagem no seu chat pessoal para vincular...');
+        waClient.sendMessage(
+            MEU_NUMERO,
+            '⚙️ *Bot IoT Iniciado!* Envie uma primeira mensagem nesta conversa para ativar o controle.'
+        );
+    }, 3000);
 });
 
-// Verifica se o destinatário é exatamente o seu número ou o seu @lid pessoal
-const ehMeuChatPessoal = (id) => {
-    return id === MEU_NUMERO || id === MEU_LID;
-};
-
-// 4. Fluxo: WhatsApp -> MQTT (Estritamente no chat "Você")
 waClient.on('message_create', async (msg) => {
-    if (msg.timestamp < (horaInicio - 10)) return;
+    // 1. Ignora sincronização inicial, grupos, status e mensagens de terceiros
+    if (!botPronto || !msg.fromMe) return;
     if (msg.from.includes('@g.us') || msg.to.includes('@g.us') || msg.from === 'status@broadcast') return;
 
-    if (msg.fromMe && ehMeuChatPessoal(msg.to)) {
-        const texto = msg.body.trim();
+    const texto = (msg.body || '').trim();
+    if (!texto) return;
 
-        if (texto.startsWith('🚨') || texto.startsWith('🤖') || texto.startsWith('⚙️')) return;
+    // 2. Anti-Loop: Ignora as próprias mensagens automáticas geradas pelo sistema
+    if (texto.startsWith('🚨') || texto.startsWith('🤖') || texto.startsWith('⚙️')) return;
 
-        if (texto.startsWith('/')) {
-            const comando = texto.toLowerCase();
-            const mapaDispositivos = {
-                'ventilador': 'ventilador',
-                'lampada': 'lampada',
-                'lâmpada': 'lampada',
-                'bomba': 'bomba'
-            };
+    // 3. Captura o ID na 1ª mensagem de teste enviada por você
+    if (!meuChatId) {
+        meuChatId = msg.to;
+        console.log(`🔒 Chat pessoal vinculado com sucesso (${meuChatId})!`);
+    }
 
-            for (const [chave, topico] of Object.entries(mapaDispositivos)) {
-                if (comando.includes(chave)) {
-                    if (comando.startsWith('/ligar')) {
-                        mqttClient.publish(`casa/dispositivo/${topico}/set`, 'ON', { retain: true });
-                        mqttClient.publish(`casa/dispositivo/${topico}/estado`, 'ON', { retain: true });
-                        waClient.sendMessage(MEU_NUMERO, `⚙️ ${chave.toUpperCase()} ligado diretamente via MQTT.`);
-                        return;
-                    } else if (comando.startsWith('/desligar')) {
-                        mqttClient.publish(`casa/dispositivo/${topico}/set`, 'OFF', { retain: true });
-                        mqttClient.publish(`casa/dispositivo/${topico}/estado`, 'OFF', { retain: true });
-                        waClient.sendMessage(MEU_NUMERO, `⚙️ ${chave.toUpperCase()} desligado diretamente via MQTT.`);
-                        return;
-                    }
+    // 4. Allowlist: Só aceita mensagens enviadas dentro do chat vinculado
+    if (msg.to !== meuChatId) return;
+
+    // 5. Mecanismo de Fallback: Comandos diretos começando com "/"
+    if (texto.startsWith('/')) {
+        const comando = texto.toLowerCase();
+        const mapaDispositivos = {
+            'ventilador': 'ventilador',
+            'lampada': 'lampada',
+            'lâmpada': 'lampada',
+            'bomba': 'bomba'
+        };
+
+        for (const [chave, topico] of Object.entries(mapaDispositivos)) {
+            if (comando.includes(chave)) {
+                if (comando.startsWith('/ligar')) {
+                    mqttClient.publish(`casa/dispositivo/${topico}/set`, 'ON', { retain: true });
+                    mqttClient.publish(`casa/dispositivo/${topico}/estado`, 'ON', { retain: true });
+                    waClient.sendMessage(MEU_NUMERO, `⚙️ [Fallback] ${chave.toUpperCase()} ligado diretamente via MQTT.`);
+                    return;
+                } else if (comando.startsWith('/desligar')) {
+                    mqttClient.publish(`casa/dispositivo/${topico}/set`, 'OFF', { retain: true });
+                    mqttClient.publish(`casa/dispositivo/${topico}/estado`, 'OFF', { retain: true });
+                    waClient.sendMessage(MEU_NUMERO, `⚙️ [Fallback] ${chave.toUpperCase()} desligado diretamente via MQTT.`);
+                    return;
                 }
             }
         }
-
-        console.log(`Mensagem encaminhada para a IA: ${texto}`);
-        mqttClient.publish('bot/entrada', texto);
     }
+
+    // 6. Fluxo Normal: Envia para o Agente LLM
+    console.log(`Mensagem encaminhada para o Agente LLM: ${texto}`);
+    mqttClient.publish('bot/entrada', texto);
 });
 
-// 5. Fluxo: MQTT -> WhatsApp (Bot recebe alertas/respostas e manda para você)
 mqttClient.on('message', (topic, message) => {
     if (topic === 'bot/saida') {
         const alerta = message.toString();

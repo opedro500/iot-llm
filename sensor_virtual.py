@@ -22,7 +22,7 @@ def atualizar_interface():
     if janela_aberta:
         if modo == "anomalia":
             btn_esquentar.config(
-                text="🔥 ESQUENTAR: ON\n(Gerando > 30°C)",
+                text="🔥 ESQUENTAR: ON\n(Gerando > 29°C)",
                 bg="#d9534f",
                 fg="white",
                 activebackground="#c9302c"
@@ -82,7 +82,7 @@ def loop_publicacao():
             hum = round(random.uniform(40.0, 60.0), 1)
         else:
             # Começa de 29.0 a 36.0 para garantir a transição de gatilho no HA
-            temp = round(random.uniform(31.0, 36.0), 1)
+            temp = round(random.uniform(29.0, 36.0), 1)
             hum = round(random.uniform(20.0, 35.0), 1)
 
         client.publish(TOPIC_TEMP, temp)

@@ -12,9 +12,9 @@ import ollama
 # ==========================================
 BROKER = "127.0.0.1"
 PORT = 1883
-MODELO = "qwen2.5:7b"  # Ou "hermes3"
+MODELO = "qwen2.5:7b"
 
-# Configuração do Log de Auditoria (Seção 6)
+# Configuração do Log de Auditoria
 logging.basicConfig(
     filename="auditoria.log",
     level=logging.INFO,
@@ -125,7 +125,13 @@ def consultar_historico(sensor: str, minutos: int = 60) -> str:
         elif dados[-1] < dados[0] - 0.5:
             tendencia = "caindo"
 
-    return (f"{aviso_limite}Histórico de {chave} (dados reais dos últimos {janela_real} - {len(dados)} leituras): "
+    if segundos_reais < minutos_efetivos * 60:
+        nota_janela = (f"IMPORTANTE: informe ao usuário que só existem dados coletados dos últimos {janela_real} "
+                       f"({len(dados)} leituras), e NÃO dos últimos {minutos_efetivos} minutos. ")
+    else:
+        nota_janela = f"Período real coletado: últimos {janela_real} ({len(dados)} leituras). "
+
+    return (f"{aviso_limite}{nota_janela}Histórico de {chave}: "
             f"Média: {media}{unidade}, Mín: {minimo}{unidade}, Máx: {maximo}{unidade}, Tendência: {tendencia}.")
 
 def executar_acionamento_mqtt(dispositivo: str, payload: str):

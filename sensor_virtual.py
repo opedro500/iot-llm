@@ -101,7 +101,7 @@ janela = tk.Tk()
 janela.title("Controle do Sensor Virtual")
 janela.geometry("320x200")
 janela.resizable(False, False)
-janela.attributes("-topmost", True)  # Mantém a janelinha sempre visível no topo
+janela.attributes("-topmost", True)
 janela_aberta = True
 
 lbl_status = tk.Label(janela, text="Modo atual: NORMAL", font=("Segoe UI", 10, "bold"))

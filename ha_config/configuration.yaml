@@ -48,3 +48,12 @@ mqtt:
       payload_off: "OFF"
       optimistic: true
       retain: true
+
+    - name: "Modo Dormir"
+      state_topic: "casa/modo/dormir/estado"
+      command_topic: "casa/modo/dormir/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      icon: "mdi:sleep"
+      optimistic: true
+      retain: false

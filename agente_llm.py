@@ -192,6 +192,7 @@ def definir_modo(modo: str) -> str:
 
     if any(p in m for p in ["desativ", "sair", "norm", "acord", "dia", "off"]):
         modo_atual = "normal"
+        mqtt_client.publish("casa/modo/dormir/estado", "OFF", retain=True)
         return "Modo NORMAL ativado: modo dormir desativado e bomba d'água liberada novamente (mantendo a confirmação de segurança)."
     elif any(p in m for p in ["dorm", "noite", "sono", "ativar", "on"]):
         modo_atual = "dormir"
@@ -199,6 +200,7 @@ def definir_modo(modo: str) -> str:
         executar_acionamento_mqtt("ventilador", "ON")
         executar_acionamento_mqtt("lampada", "OFF")
         executar_acionamento_mqtt("bomba", "OFF")
+        mqtt_client.publish("casa/modo/dormir/estado", "ON", retain=True)
         return "Modo DORMIR ativado: ventilador ligado, lâmpada desligada e bomba d'água desligada e bloqueada até voltar ao modo normal."
     else:
         return f"Erro: Modo '{modo}' não reconhecido. Use 'dormir' ou 'normal'."
@@ -365,7 +367,9 @@ def on_connect(client, userdata, flags, rc):
     client.subscribe("casa/sensor/temperatura")
     client.subscribe("casa/sensor/umidade")
     client.subscribe("casa/dispositivo/+/estado")
+    client.subscribe("casa/modo/dormir/set")
     client.subscribe("bot/entrada")
+    client.publish("casa/modo/dormir/estado", "ON" if modo_atual == "dormir" else "OFF", retain=True)
 
 def on_message(client, userdata, msg):
     topico = msg.topic
@@ -385,6 +389,14 @@ def on_message(client, userdata, msg):
         partes = topico.split("/")
         if len(partes) == 4:
             estado_dispositivos[partes[2]] = payload
+    elif topico == "casa/modo/dormir/set":
+        comando = payload.upper()
+        if comando == "ON" and modo_atual != "dormir":
+            resultado = definir_modo("dormir")
+            registrar_auditoria("Home Assistant", "definir_modo({'modo': 'dormir'})", resultado)
+        elif comando == "OFF" and modo_atual != "normal":
+            resultado = definir_modo("normal")
+            registrar_auditoria("Home Assistant", "definir_modo({'modo': 'normal'})", resultado)
     elif topico == "bot/entrada":
         print(f"\n[WhatsApp -> Agente] Mensagem recebida: {payload}")
         threading.Thread(target=processar_mensagem_usuario, args=(payload,)).start()

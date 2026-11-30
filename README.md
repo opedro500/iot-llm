@@ -68,13 +68,7 @@ docker compose up -d
 - **Broker MQTT**: disponível em `127.0.0.1:1883`
 - **Home Assistant**: acesse `http://localhost:8123` no navegador. Na primeira execução, conclua o cadastro inicial e adicione a integração **MQTT** (*Configurações → Dispositivos e Serviços → Adicionar Integração → MQTT*) apontando para o broker (`mosquitto`, porta `1883`).
 
-### 2. Garantir que o Ollama está em execução
-Verifique se o aplicativo do Ollama está aberto ou inicie o servidor manualmente:
-```bash
-ollama serve
-```
-
-### 3. Iniciar o Sensor Virtual
+### 2. Iniciar o Sensor Virtual
 ```bash
 python sensor_virtual.py
 ```
@@ -82,13 +76,13 @@ Uma janela gráfica será aberta exibindo as leituras enviadas a cada 5 segundos
 - **Modo Normal**: `22.0°C – 28.0°C` | `40.0% – 60.0%`
 - **Modo Anomalia (Onda de Calor)**: `29.0°C – 36.0°C` | `20.0% – 35.0%`
 
-### 4. Iniciar o Agente LLM
-Em outro terminal:
+### 3. Iniciar o Agente LLM
+Em outro terminal (com o Ollama em execução):
 ```bash
 python agente_llm.py
 ```
 
-### 5. Iniciar o Bot do WhatsApp
+### 4. Iniciar o Bot do WhatsApp
 Em outro terminal:
 ```bash
 node bot.js
@@ -97,6 +91,8 @@ node bot.js
 2. Assim que conectar, você receberá a mensagem:
    `⚙️ Bot IoT Iniciado! Envie uma primeira mensagem nesta conversa para ativar o controle.`
 3. Envie qualquer mensagem na conversa com você mesmo para vincular o chat pessoal ao bot.
+
+> **Solução de problemas (Windows):** se aparecer o erro `EBUSY: resource busy or locked` ao iniciar o `bot.js`, significa que a sessão anterior do WhatsApp expirou ou foi desconectada e o Chromium manteve arquivos travados. Apague a pasta `C:\temp\wwebjs_auth` e rode `node bot.js` novamente para gerar um novo QR Code.
 
 ---
 

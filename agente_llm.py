@@ -32,8 +32,8 @@ def registrar_auditoria(pedido, ferramenta, resultado):
 # ==========================================
 estado_sensores = {"temperatura": 25.0, "umidade": 50.0}
 historico_sensores = {
-    "temperatura": deque(maxlen=500),
-    "umidade": deque(maxlen=500)
+    "temperatura": deque(maxlen=720),
+    "umidade": deque(maxlen=720)
 }
 estado_dispositivos = {
     "ventilador": "OFF",
@@ -72,8 +72,8 @@ def ler_sensor(nome: str) -> str:
                 f"Os únicos sensores disponíveis são 'temperatura' e 'umidade'. "
                 f"Se quiser saber se um aparelho está ligado ou desligado, use a ferramenta listar_dispositivos.")
 
-def consultar_historico(sensor: str, horas: int = 1) -> str:
-    """Retorna média, mínimo, máximo e tendência APENAS para 'temperatura' ou 'umidade'. Dispositivos não possuem histórico."""
+def consultar_historico(sensor: str, minutos: int = 60) -> str:
+    """Retorna média, mínimo, máximo e tendência dos últimos minutos (máximo de 60 minutos / 1 hora) APENAS para 'temperatura' ou 'umidade'. Dispositivos não possuem histórico."""
     s_limpo = sensor.lower().strip()
     if "temp" in s_limpo:
         chave = "temperatura"
@@ -85,10 +85,33 @@ def consultar_historico(sensor: str, horas: int = 1) -> str:
         return (f"Operação inválida: Não existe histórico registrado para '{sensor}'. "
                 f"O histórico só está disponível para os sensores de 'temperatura' e 'umidade'.")
 
-    dados = [v for _, v in historico_sensores[chave]]
+    try:
+        minutos_pedidos = int(minutos)
+    except (TypeError, ValueError):
+        minutos_pedidos = 60
 
-    if not dados:
+    aviso_limite = ""
+    if minutos_pedidos <= 0:
+        minutos_efetivos = 60
+    elif minutos_pedidos > 60:
+        minutos_efetivos = 60
+        aviso_limite = f"Aviso: o histórico em memória guarda no máximo 1 hora (60 min); o período pedido ({minutos_pedidos} min) excede esse limite. "
+    else:
+        minutos_efetivos = minutos_pedidos
+
+    agora = time.time()
+    corte = agora - (minutos_efetivos * 60)
+    leituras = [(ts, v) for ts, v in historico_sensores[chave] if ts >= corte]
+
+    if not leituras:
         return f"Ainda não há dados suficientes no histórico de {chave}."
+
+    dados = [v for _, v in leituras]
+    segundos_reais = int(leituras[-1][0] - leituras[0][0])
+    if segundos_reais < 60:
+        janela_real = f"{segundos_reais}s"
+    else:
+        janela_real = f"{round(segundos_reais / 60, 1)} min"
 
     media = round(sum(dados) / len(dados), 1)
     minimo = min(dados)
@@ -100,7 +123,7 @@ def consultar_historico(sensor: str, horas: int = 1) -> str:
         elif dados[-1] < dados[0] - 0.5:
             tendencia = "caindo"
 
-    return (f"Histórico de {chave} (últimas {horas}h - {len(dados)} leituras): "
+    return (f"{aviso_limite}Histórico de {chave} (dados reais dos últimos {janela_real} - {len(dados)} leituras): "
             f"Média: {media}{unidade}, Mín: {minimo}{unidade}, Máx: {maximo}{unidade}, Tendência: {tendencia}.")
 
 def executar_acionamento_mqtt(dispositivo: str, payload: str):
@@ -183,6 +206,7 @@ PROMPT_SISTEMA = (
     "1. Para saber se aparelhos (ventilador, lâmpada, bomba) estão ligados ou desligados, use SEMPRE 'listar_dispositivos'. "
     "NUNCA chame 'controlar_dispositivo' a menos que o usuário peça explicitamente para ligar ou desligar algo.\n"
     "2. 'consultar_historico' e 'ler_sensor' servem APENAS para 'temperatura' e 'umidade'. "
+    "O histórico em memória guarda no máximo 1 hora (60 minutos); sempre informe ao usuário o período real retornado pela ferramenta e avise se ele pedir mais de 1 hora. "
     "Dispositivos como ventilador, lâmpada e bomba NÃO possuem histórico. Se o usuário pedir histórico de um dispositivo, explique educadamente que só há histórico para temperatura e umidade.\n"
     "3. Não acione nenhuma tool por conta própria."
 )

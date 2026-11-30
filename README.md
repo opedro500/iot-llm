@@ -67,6 +67,7 @@ docker compose up -d
 ```
 - **Broker MQTT**: disponível em `127.0.0.1:1883`
 - **Home Assistant**: acesse `http://localhost:8123` no navegador. Na primeira execução, conclua o cadastro inicial e adicione a integração **MQTT** (*Configurações → Dispositivos e Serviços → Adicionar Integração → MQTT*) apontando para o broker (`mosquitto`, porta `1883`).
+- **Importar o Dashboard**: no Home Assistant, abra seu painel → clique em **Editar painel** (ícone de lápis) → menu de 3 pontos (canto superior direito) → **Editor de configuração bruto** → cole o conteúdo de `ha_config/dashboard.yaml` e salve.
 
 ### 2. Iniciar o Sensor Virtual
 ```bash
@@ -104,7 +105,9 @@ node bot.js
 - *"Quais dispositivos estão ligados?"*
 - *"Liga o ventilador"* / *"Desliga a lâmpada"*
 - *"Me avise se a temperatura passar de 30 graus"*
-- *"Liga a bomba d'água"* → o bot pedirá confirmação; responda **`SIM`** para ligar com desligamento automático em 60 segundos.
+- *"Ativa o modo dormir"* → liga o ventilador, desliga a lâmpada e bloqueia a bomba d'água (sincronizado com o Home Assistant).
+- *"Vê a temperatura e, se já passou de 25°, liga o ventilador"* → exemplo de comando composto (*multi-tool*).
+- *"Liga a bomba d'água"* → no modo normal, o bot pedirá confirmação (`SIM`) com desligamento automático em 60s; no modo dormir, a ação é bloqueada.
 
 ### Comandos diretos (Fallback sem LLM)
 Funcionam mesmo se o `agente_llm.py` ou o Ollama estiverem desligados:
@@ -132,11 +135,13 @@ docker compose down
 | :--- | :--- |
 | `docker-compose.yml` | Sobe os containers do **Home Assistant** (`:8123`) e do **Eclipse Mosquitto** (`:1883`). |
 | `sensor_virtual.py` | Simulador de sensores de temperatura e umidade com interface gráfica (`tkinter`) e botão **Esquentar** para simular ondas de calor. |
-| `agente_llm.py` | Agente inteligente conectado ao MQTT e ao Ollama. Expõe 5 ferramentas ao modelo, aplica regras de segurança e registra auditoria. |
+| `agente_llm.py` | Agente inteligente conectado ao MQTT e ao Ollama. Expõe 6 ferramentas ao modelo (incluindo Modo Dormir e suporte multi-tool), aplica regras de segurança e registra auditoria. |
 | `requirements.txt` | Dependências Python do projeto (`paho-mqtt` e `ollama`). |
 | `bot.js` | Ponte entre o WhatsApp e o MQTT, com vinculação automática ao seu chat pessoal, proteção anti-loop e comandos diretos de fallback. |
-| `ha_config/configuration.yaml` | Declaração dos sensores (`Temperatura Virtual`, `Umidade Virtual`) e switches (`Ventilador`, `Lâmpada`, `Bomba d'água`) no Home Assistant via MQTT. |
+| `ha_config/configuration.yaml` | Declaração dos sensores (`Temperatura Virtual`, `Umidade Virtual`) e switches (`Ventilador`, `Lâmpada`, `Bomba d'água`, `Modo Dormir`) no Home Assistant via MQTT. |
 | `ha_config/automations.yaml` | Automação fixa do Home Assistant que publica um alerta em `bot/saida` quando a temperatura ultrapassa `29.9°C`. |
+| `ha_config/dashboard.yaml` | Configuração exportada do dashboard Lovelace do Home Assistant (pronta para importação via editor bruto). |
 | `mosquitto/config/mosquitto.conf` | Configuração do broker MQTT na porta `1883` com acesso anônimo habilitado para ambiente local. |
 | `.env.example` | Modelo de variáveis de ambiente utilizadas pelo `bot.js`. |
+| `RELATORIO.pdf` / `RELATORIO.md` | Relatório final do projeto com arquitetura, ferramentas, decisões de segurança e uso responsável de IA. |
 | `auditoria.log` | Arquivo gerado em tempo de execução com o histórico de pedidos, chamadas de ferramentas e eventos de segurança. |

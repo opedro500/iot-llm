@@ -1,0 +1,55 @@
+# Dashboard do Home Assistant exportado (Lovelace YAML)
+# Para importar: no Home Assistant, abra o dashboard -> Editar painel (lápis) ->
+# menu de 3 pontos (canto superior direito) -> Editor de configuração bruto -> cole este YAML.
+
+views:
+  - type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading_style: title
+            heading: Dados
+          - type: tile
+            entity: sensor.temperatura_virtual
+          - type: tile
+            entity: sensor.umidade_virtual
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dispositivos
+            heading_style: title
+          - type: tile
+            entity: switch.bomba_d_agua
+            color: cyan
+            vertical: false
+            features:
+              - type: toggle
+            features_position: bottom
+          - type: tile
+            entity: switch.lampada
+            icon: mdi:coach-lamp
+            vertical: false
+            features:
+              - type: toggle
+            features_position: bottom
+          - type: tile
+            entity: switch.ventilador
+            icon: mdi:fan
+            color: primary
+            vertical: false
+            features:
+              - type: toggle
+            features_position: bottom
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Modo Dormir
+            heading_style: title
+          - type: tile
+            entity: switch.modo_dormir
+            color: purple
+            vertical: false
+            features_position: bottom

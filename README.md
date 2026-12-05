@@ -76,7 +76,7 @@ docker compose up -d
 ```
 - **Broker MQTT**: disponível em `127.0.0.1:1883`
 - **Home Assistant**: acesse `http://localhost:8123` no navegador. Na primeira execução, conclua o cadastro inicial e adicione a integração **MQTT** (*Configurações → Dispositivos e Serviços → Adicionar Integração → MQTT*) apontando para o broker (`mosquitto`, porta `1883`).
-- **Importar o Dashboard**: no Home Assistant, abra seu painel → clique em **Editar painel** (ícone de lápis) → menu de 3 pontos (canto superior direito) → **Editor de configuração bruto** → cole o conteúdo de `ha_config/dashboard.yaml` e salve.
+- **Importar o Dashboard**: no Home Assistant, abra seu painel **"Mapa"** → clique em **Editar painel** (ícone de lápis) → menu de 3 pontos (canto superior direito) → **Editor de configuração bruto** → cole o conteúdo de `ha_config/dashboard.yaml` e salve.
 
 ### 2. Iniciar o Sensor Virtual
 ```bash

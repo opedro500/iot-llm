@@ -12,6 +12,7 @@ Através de mensagens em linguagem natural no WhatsApp, é possível consultar s
 - **Node.js** (v18+)
 - **Python** (3.10+)
 - **[Ollama](https://ollama.com/)** instalado localmente
+- **Google Chrome** instalado no sistema (utilizado pelo `whatsapp-web.js` via Puppeteer)
 - Uma conta do **WhatsApp** para autenticação via QR Code
 
 ---
@@ -41,8 +42,16 @@ MQTT_BROKER=mqtt://127.0.0.1:1883
 > **Nota sobre a sessão do WhatsApp:** no arquivo `bot.js`, o `LocalAuth` está configurado com `dataPath: 'C:/temp/wwebjs_auth'`. Se estiver no Linux/macOS ou quiser salvar a sessão em outro diretório, ajuste esse caminho em `bot.js`.
 
 ### 3. Instalar dependências Node.js
+Como o projeto utiliza o Google Chrome já instalado no sistema (`channel: 'chrome'` no `bot.js`), pule o download do Chromium embutido do Puppeteer ao instalar as dependências:
+
+**Windows (PowerShell):**
+```powershell
+$env:PUPPETEER_SKIP_DOWNLOAD="true"; npm install
+```
+
+**Linux / macOS / Git Bash:**
 ```bash
-npm install
+PUPPETEER_SKIP_DOWNLOAD=true npm install
 ```
 
 ### 4. Instalar dependências Python

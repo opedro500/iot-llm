@@ -16,6 +16,7 @@ const waClient = new Client({
     }),
     puppeteer: {
         headless: true,
+        channel: 'chrome',
         args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
     }
 });

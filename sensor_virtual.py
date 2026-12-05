@@ -88,9 +88,6 @@ def loop_publicacao():
         client.publish(TOPIC_TEMP, temp)
         client.publish(TOPIC_HUM, hum)
 
-        if janela_aberta:
-            lbl_leitura.config(text=f"Último envio: {temp}°C | {hum}%")
-
         print(f"[{time.strftime('%H:%M:%S')}] Enviado -> Temp: {temp}°C | Hum: {hum}% (Modo: {modo})")
         time.sleep(5)
 
@@ -99,7 +96,7 @@ def loop_publicacao():
 # ==========================================
 janela = tk.Tk()
 janela.title("Controle do Sensor Virtual")
-janela.geometry("320x200")
+janela.geometry("320x180")
 janela.resizable(False, False)
 janela.attributes("-topmost", True)
 janela_aberta = True
@@ -118,9 +115,6 @@ btn_esquentar = tk.Button(
     cursor="hand2"
 )
 btn_esquentar.pack(pady=10)
-
-lbl_leitura = tk.Label(janela, text="Aguardando primeiro envio...", font=("Segoe UI", 9))
-lbl_leitura.pack(pady=5)
 
 def ao_fechar():
     global executando, janela_aberta
